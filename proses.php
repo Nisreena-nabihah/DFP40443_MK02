@@ -1,4 +1,5 @@
 <?php
+
 session_start();
 
 $nama = trim($_POST['nama']);
@@ -33,7 +34,7 @@ if(!$conn)
 }
 
 $sql = "INSERT INTO information(name, student_id)
-        VALUES('$nama','$student_id')";
+        VALUES('$nama', '$student_id')";
 
 $result = mysqli_query($conn, $sql);
 
@@ -41,6 +42,7 @@ if(!$result)
 {
     die("Ralat: " . mysqli_error($conn));
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -58,22 +60,39 @@ if(!$result)
     </div>
 
     <div class="card">
-    <div class="card-body">
+        <div class="card-body">
 
-        <p>
-            <strong>Nama:</strong>
-            <?php echo $nama; ?>
-        </p>
+            <p>
+                <strong>Nama:</strong>
+                <?php echo $nama; ?>
+            </p>
 
-        <p>
-            <strong>ID:</strong>
-            <?php echo $student_id; ?>
-        </p>
+            <p>
+                <strong>ID:</strong>
+                <?php echo $student_id; ?>
+            </p>
 
+            <p>
+                <strong>Session:</strong>
+                <?php echo $_SESSION['nama']; ?>
+                (<?php echo $_SESSION['student_id']; ?>)
+            </p>
+
+            <p>
+                <strong>Cookie:</strong>
+                <?php echo $_COOKIE['nama'] ?? $nama; ?>
+                (<?php echo $_COOKIE['student_id'] ?? $student_id; ?>)
+            </p>
+
+            <p>
+                <strong>MySQL:</strong>
+                Data berjaya disimpan ke database form.
+            </p>
+
+        </div>
     </div>
-</div>
 
-    <a href="index.php" class="btn btn-secondary">
+    <a href="index.php" class="btn btn-secondary mt-3">
         Kembali
     </a>
 

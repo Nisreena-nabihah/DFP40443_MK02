@@ -1,4 +1,5 @@
 <?php
+
 session_start();
 
 $error = "";
@@ -8,6 +9,7 @@ if(isset($_SESSION['error']))
     $error = $_SESSION['error'];
     unset($_SESSION['error']);
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -21,6 +23,7 @@ if(isset($_SESSION['error']))
 <div class="container mt-5">
 
     <div class="card shadow">
+
         <div class="card-header text-center">
             <h2>Borang Permohonan</h2>
         </div>
@@ -50,6 +53,7 @@ if(isset($_SESSION['error']))
             </form>
 
         </div>
+
     </div>
 
 </div>
