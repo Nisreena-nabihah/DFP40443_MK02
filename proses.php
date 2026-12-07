@@ -2,10 +2,15 @@
 
 session_start();
 
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+    header("Location: index.php");
+    exit();
+}
+
 $nama = trim($_POST['nama']);
 $student_id = trim($_POST['student_id']);
 
-if(empty($nama) || empty($student_id))
+if (empty($nama) || empty($student_id))
 {
     $_SESSION['error'] = "Nama dan ID wajib diisi.";
     header("Location: index.php");
@@ -17,8 +22,8 @@ $_SESSION['nama'] = $nama;
 $_SESSION['student_id'] = $student_id;
 
 /* COOKIE */
-setcookie("nama", $nama, time()+3600, "/");
-setcookie("student_id", $student_id, time()+3600, "/");
+setcookie("nama", $nama, time() + 3600, "/");
+setcookie("student_id", $student_id, time() + 3600, "/");
 
 /* MYSQL */
 $conn = mysqli_connect(
@@ -28,7 +33,7 @@ $conn = mysqli_connect(
     "form"
 );
 
-if(!$conn)
+if (!$conn)
 {
     die("Sambungan database gagal.");
 }
@@ -38,10 +43,12 @@ $sql = "INSERT INTO information(name, student_id)
 
 $result = mysqli_query($conn, $sql);
 
-if(!$result)
+if (!$result)
 {
     die("Ralat: " . mysqli_error($conn));
 }
+
+mysqli_close($conn);
 
 ?>
 
