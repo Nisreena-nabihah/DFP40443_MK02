@@ -1,109 +1,51 @@
 <?php
-
 session_start();
 
-if ($_SERVER["REQUEST_METHOD"] != "POST") {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: index.php");
     exit();
 }
 
-$nama = trim($_POST['nama']);
-$student_id = trim($_POST['student_id']);
+$nama = trim($_POST['nama'] ?? '');
+$id = trim($_POST['id'] ?? '');
 
-if (empty($nama) || empty($student_id))
-{
-    $_SESSION['error'] = "Nama dan ID wajib diisi.";
+if ($nama === '' || $id === '') {
     header("Location: index.php");
     exit();
 }
 
-/* SESSION */
-$_SESSION['nama'] = $nama;
-$_SESSION['student_id'] = $student_id;
+$conn = new mysqli("localhost", "root", "", "form");
 
-/* COOKIE */
-setcookie("nama", $nama, time() + 3600, "/");
-setcookie("student_id", $student_id, time() + 3600, "/");
+if ($conn->connect_error) {
+    die("Database connection failed");
+}
 
-/* MYSQL */
-$conn = mysqli_connect(
-    "localhost",
-    "root",
-    "",
-    "form"
+$stmt = $conn->prepare(
+    "INSERT INTO permohonan (rekod_id, nama, id_pelajar)
+     VALUES (1, ?, ?)
+     ON DUPLICATE KEY UPDATE
+     nama = VALUES(nama),
+     id_pelajar = VALUES(id_pelajar)"
 );
 
-if (!$conn)
-{
-    die("Sambungan database gagal.");
+$stmt->bind_param("ss", $nama, $id);
+
+if (!$stmt->execute()) {
+    die("Failed to save data");
 }
 
-$sql = "INSERT INTO information(name, student_id)
-        VALUES('$nama', '$student_id')";
+$stmt->close();
+$conn->close();
 
-$result = mysqli_query($conn, $sql);
+// Simpan dalam Session
+$_SESSION['nama'] = $nama;
+$_SESSION['id'] = $id;
 
-if (!$result)
-{
-    die("Ralat: " . mysqli_error($conn));
-}
+// Simpan dalam Cookies selama 1 jam
+setcookie("nama", $nama, time() + 3600, "/");
+setcookie("id", $id, time() + 3600, "/");
 
-mysqli_close($conn);
-
+// Kembali ke borang
+header("Location: index.php");
+exit();
 ?>
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Maklumat Disimpan</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-
-<div class="container mt-5">
-
-    <div class="alert alert-success">
-        Data berjaya disimpan.
-    </div>
-
-    <div class="card">
-        <div class="card-body">
-
-            <p>
-                <strong>Nama:</strong>
-                <?php echo $nama; ?>
-            </p>
-
-            <p>
-                <strong>ID:</strong>
-                <?php echo $student_id; ?>
-            </p>
-
-            <p>
-                <strong>Session:</strong>
-                <?php echo $_SESSION['nama']; ?>
-                (<?php echo $_SESSION['student_id']; ?>)
-            </p>
-
-            <p>
-                <strong>Cookie:</strong>
-                <?php echo $_COOKIE['nama'] ?? $nama; ?>
-                (<?php echo $_COOKIE['student_id'] ?? $student_id; ?>)
-            </p>
-
-            <p>
-                <strong>MySQL:</strong>
-                Data berjaya disimpan ke database form.
-            </p>
-
-        </div>
-    </div>
-
-    <a href="index.php" class="btn btn-secondary mt-3">
-        Kembali
-    </a>
-
-</div>
-
-</body>
-</html>
