@@ -41,8 +41,7 @@
             <input type="text"
                    name="nama"
                    class="form-control"
-                   value="<?php echo htmlspecialchars($nama, ENT_QUOTES, 'UTF-8'); ?>"
-                   required>
+                   value="<?php echo htmlspecialchars($nama, ENT_QUOTES, 'UTF-8'); ?>">
         </div>
 
         <div class="mb-3">
@@ -51,8 +50,7 @@
             <input type="text"
                    name="id"
                    class="form-control"
-                   value="<?php echo htmlspecialchars($id, ENT_QUOTES, 'UTF-8'); ?>"
-                   required>
+                   value="<?php echo htmlspecialchars($id, ENT_QUOTES, 'UTF-8'); ?>">
         </div>
 
         <button type="submit" class="btn btn-primary">

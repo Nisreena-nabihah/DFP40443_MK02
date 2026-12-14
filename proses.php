@@ -9,11 +9,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $nama = trim($_POST['nama'] ?? '');
 $id = trim($_POST['id'] ?? '');
 
-if ($nama === '' || $id === '') {
-    header("Location: index.php");
-    exit();
-}
-
 $conn = new mysqli("localhost", "root", "", "form");
 
 if ($conn->connect_error) {
@@ -41,9 +36,9 @@ $conn->close();
 $_SESSION['nama'] = $nama;
 $_SESSION['id'] = $id;
 
-// Simpan dalam Cookies selama 1 jam
-setcookie("nama", $nama, time() + 3600, "/");
-setcookie("id", $id, time() + 3600, "/");
+// Simpan dalam Cookies selama 2 minit
+setcookie("nama", $nama, time() + 120, "/");
+setcookie("id", $id, time() + 120, "/");
 
 // Kembali ke borang
 header("Location: index.php");
