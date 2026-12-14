@@ -44,7 +44,6 @@
                    id="nama"
                    name="nama"
                    class="form-control<?php echo isset($errors['nama']) ? ' is-invalid' : ''; ?>"
-                   required
                    aria-invalid="<?php echo isset($errors['nama']) ? 'true' : 'false'; ?>"
                    <?php if (isset($errors['nama'])): ?>aria-describedby="nama-error"<?php endif; ?>
                    value="<?php echo htmlspecialchars($nama, ENT_QUOTES, 'UTF-8'); ?>">
@@ -64,7 +63,6 @@
                    id="id"
                    name="id"
                    class="form-control<?php echo isset($errors['id']) ? ' is-invalid' : ''; ?>"
-                   required
                    aria-invalid="<?php echo isset($errors['id']) ? 'true' : 'false'; ?>"
                    <?php if (isset($errors['id'])): ?>aria-describedby="id-error"<?php endif; ?>
                    value="<?php echo htmlspecialchars($id, ENT_QUOTES, 'UTF-8'); ?>">
