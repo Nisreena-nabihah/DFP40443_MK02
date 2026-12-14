@@ -9,6 +9,27 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $nama = trim($_POST['nama'] ?? '');
 $id = trim($_POST['id'] ?? '');
 
+$errors = [];
+
+if ($nama === '') {
+    $errors['nama'] = 'Nama wajib diisi.';
+}
+
+if ($id === '') {
+    $errors['id'] = 'ID wajib diisi.';
+}
+
+if ($errors) {
+    $_SESSION['validation_errors'] = $errors;
+    $_SESSION['old_input'] = [
+        'nama' => $nama,
+        'id' => $id,
+    ];
+
+    header("Location: index.php");
+    exit();
+}
+
 $conn = new mysqli("localhost", "root", "", "form");
 
 if ($conn->connect_error) {

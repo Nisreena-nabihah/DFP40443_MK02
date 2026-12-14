@@ -3,6 +3,9 @@ session_start();
 
 $nama = "";
 $id = "";
+$errors = $_SESSION['validation_errors'] ?? [];
+$oldInput = $_SESSION['old_input'] ?? [];
+unset($_SESSION['validation_errors'], $_SESSION['old_input']);
 
 $sumber = $_GET['sumber'] ?? '';
 
@@ -42,6 +45,14 @@ if ($sumber == "session") {
     $nama = $_SESSION['nama'] ?? "";
     $id = $_SESSION['id'] ?? "";
 
+}
+
+if (array_key_exists('nama', $oldInput)) {
+    $nama = $oldInput['nama'];
+}
+
+if (array_key_exists('id', $oldInput)) {
+    $id = $oldInput['id'];
 }
 
 require "borang.view.php";

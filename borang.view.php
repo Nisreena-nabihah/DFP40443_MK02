@@ -36,21 +36,43 @@
     <form action="proses.php" method="POST">
 
         <div class="mb-3">
-            <label class="form-label">Nama</label>
+            <label for="nama" class="form-label">
+                Nama <span class="text-danger" aria-hidden="true">*</span>
+            </label>
 
             <input type="text"
+                   id="nama"
                    name="nama"
-                   class="form-control"
+                   class="form-control<?php echo isset($errors['nama']) ? ' is-invalid' : ''; ?>"
+                   required
+                   aria-invalid="<?php echo isset($errors['nama']) ? 'true' : 'false'; ?>"
+                   <?php if (isset($errors['nama'])): ?>aria-describedby="nama-error"<?php endif; ?>
                    value="<?php echo htmlspecialchars($nama, ENT_QUOTES, 'UTF-8'); ?>">
+            <?php if (isset($errors['nama'])): ?>
+                <div id="nama-error" class="invalid-feedback">
+                    <?php echo htmlspecialchars($errors['nama'], ENT_QUOTES, 'UTF-8'); ?>
+                </div>
+            <?php endif; ?>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">ID</label>
+            <label for="id" class="form-label">
+                ID <span class="text-danger" aria-hidden="true">*</span>
+            </label>
 
             <input type="text"
+                   id="id"
                    name="id"
-                   class="form-control"
+                   class="form-control<?php echo isset($errors['id']) ? ' is-invalid' : ''; ?>"
+                   required
+                   aria-invalid="<?php echo isset($errors['id']) ? 'true' : 'false'; ?>"
+                   <?php if (isset($errors['id'])): ?>aria-describedby="id-error"<?php endif; ?>
                    value="<?php echo htmlspecialchars($id, ENT_QUOTES, 'UTF-8'); ?>">
+            <?php if (isset($errors['id'])): ?>
+                <div id="id-error" class="invalid-feedback">
+                    <?php echo htmlspecialchars($errors['id'], ENT_QUOTES, 'UTF-8'); ?>
+                </div>
+            <?php endif; ?>
         </div>
 
         <button type="submit" class="btn btn-primary">
